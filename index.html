@@ -1,0 +1,563 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.6">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="fr"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1">&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1">&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1">&lt;title&gt;STRUG&lt;/title&gt;</p>
+<p class="p1">&lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;</p>
+<p class="p1">&lt;link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300&amp;display=swap" rel="stylesheet"&gt;</p>
+<p class="p1">&lt;style&gt;</p>
+<p class="p1">:root{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>--black:#080808;--white:#ffffff;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>--gray-50:#f7f7f5;--gray-100:#efefeb;--gray-200:#ddddd6;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>--gray-300:#c4c4bb;--gray-400:#9e9e96;--gray-600:#5c5c55;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>--gray-800:#2a2a27;--gray-900:#161614;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>--dark-card:#1c1c1a;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>--ease-expo:cubic-bezier(0.16,1,0.3,1);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>--ease-quart:cubic-bezier(0.25,1,0.5,1);</p>
+<p class="p1">}</p>
+<p class="p1">*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}</p>
+<p class="p1">html{scroll-behavior:smooth}</p>
+<p class="p1">body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--white);color:var(--black);overflow-x:hidden;-webkit-font-smoothing:antialiased}</p>
+<p class="p2"><br></p>
+<p class="p1">/* NAV */</p>
+<p class="p1">nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:18px 48px;display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,0.92);backdrop-filter:blur(16px);border-bottom:1px solid transparent;transition:border-color 0.3s,padding 0.3s}</p>
+<p class="p1">nav.scrolled{border-bottom-color:var(--gray-200);padding:14px 48px}</p>
+<p class="p1">.nav-logo{font-size:15px;font-weight:700;letter-spacing:0.04em;text-decoration:none;text-transform:uppercase;color:var(--black)}</p>
+<p class="p1">.nav-links{display:flex;gap:28px;list-style:none}</p>
+<p class="p1">.nav-links a{font-size:13.5px;color:var(--gray-600);text-decoration:none;transition:color 0.2s}</p>
+<p class="p1">.nav-links a:hover{color:var(--black)}</p>
+<p class="p1">.nav-cta{padding:9px 18px;border-radius:100px;font-size:13.5px;font-weight:500;text-decoration:none;background:var(--black);color:var(--white);transition:opacity 0.2s,transform 0.2s}</p>
+<p class="p1">.nav-cta:hover{opacity:0.85;transform:translateY(-1px)}</p>
+<p class="p2"><br></p>
+<p class="p1">/* HERO */</p>
+<p class="p1">.hero{min-height:100vh;background:var(--white);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:100px 24px 80px;position:relative;overflow:hidden}</p>
+<p class="p1">.hero-bg-shape{position:absolute;top:-10%;right:-5%;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(8,8,8,0.03) 0%,transparent 65%);pointer-events:none;animation:floatShape 12s ease-in-out infinite}</p>
+<p class="p1">.hero-bg-shape2{position:absolute;bottom:-15%;left:-8%;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(8,8,8,0.025) 0%,transparent 65%);pointer-events:none;animation:floatShape 16s ease-in-out infinite reverse}</p>
+<p class="p1">.hero-title{font-size:clamp(2.4rem,5vw,4.2rem);font-weight:800;letter-spacing:-0.04em;line-height:1.05;color:var(--black);max-width:860px;margin-bottom:32px;text-wrap:balance}</p>
+<p class="p1">.hero-title .line{display:block;overflow:hidden}</p>
+<p class="p1">.hero-title .line-inner{display:block;transform:translateY(110%);transition:transform 0.85s var(--ease-expo)}</p>
+<p class="p1">.hero-title .line-inner.visible{transform:translateY(0)}</p>
+<p class="p1">.hero-sub{font-size:clamp(1rem,1.8vw,1.15rem);color:var(--gray-600);max-width:520px;line-height:1.7;margin-bottom:52px;opacity:0;transform:translateY(12px);animation:fadeUp 0.7s var(--ease-expo) 0.8s forwards}</p>
+<p class="p1">.hero-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:center;opacity:0;transform:translateY(12px);animation:fadeUp 0.7s var(--ease-expo) 1.0s forwards}</p>
+<p class="p1">.btn-primary{background:var(--black);color:var(--white);padding:14px 28px;border-radius:100px;font-size:14.5px;font-weight:600;text-decoration:none;transition:opacity 0.2s,transform 0.2s}</p>
+<p class="p1">.btn-primary:hover{opacity:0.85;transform:translateY(-2px)}</p>
+<p class="p1">.btn-secondary{background:transparent;color:var(--black);padding:14px 28px;border-radius:100px;border:1.5px solid var(--gray-200);font-size:14.5px;font-weight:500;text-decoration:none;transition:border-color 0.2s,transform 0.2s,background 0.2s}</p>
+<p class="p1">.btn-secondary:hover{border-color:var(--black);background:var(--gray-50);transform:translateY(-2px)}</p>
+<p class="p1">.hero-scroll{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;opacity:0;animation:fadeUp 0.7s var(--ease-expo) 1.3s forwards}</p>
+<p class="p1">.hero-scroll span{font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--gray-300)}</p>
+<p class="p1">.scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,var(--gray-300),transparent);animation:scrollPulse 2.2s ease-in-out infinite}</p>
+<p class="p2"><br></p>
+<p class="p1">/* MARQUEE */</p>
+<p class="p1">.marquee-wrap{background:var(--gray-50);border-top:1px solid var(--gray-200);border-bottom:1px solid var(--gray-200);padding:18px 0;overflow:hidden}</p>
+<p class="p1">.marquee-track{display:flex;animation:marqueeScroll 32s linear infinite;width:max-content}</p>
+<p class="p1">.marquee-item{display:flex;align-items:center;gap:12px;padding:0 40px;font-size:13px;color:var(--gray-400);font-weight:400;white-space:nowrap}</p>
+<p class="p1">.marquee-dot{width:4px;height:4px;border-radius:50%;background:var(--gray-300)}</p>
+<p class="p2"><br></p>
+<p class="p1">/* COMMONS */</p>
+<p class="p1">section{padding:120px 48px}</p>
+<p class="p1">.container{max-width:1100px;margin:0 auto}</p>
+<p class="p1">.section-eyebrow{font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--gray-400);margin-bottom:20px}</p>
+<p class="p1">.section-title{font-size:clamp(2rem,3.8vw,3rem);font-weight:700;letter-spacing:-0.03em;line-height:1.1;text-wrap:balance;margin-bottom:20px}</p>
+<p class="p1">.section-sub{font-size:1.05rem;color:var(--gray-600);line-height:1.7;max-width:520px}</p>
+<p class="p2"><br></p>
+<p class="p1">/* REVEAL */</p>
+<p class="p1">.reveal{opacity:0;transform:translateY(28px);transition:opacity 0.7s var(--ease-expo),transform 0.7s var(--ease-expo)}</p>
+<p class="p1">.reveal.visible{opacity:1;transform:none}</p>
+<p class="p1">.rd1{transition-delay:0.08s}.rd2{transition-delay:0.16s}.rd3{transition-delay:0.24s}.rd4{transition-delay:0.32s}.rd5{transition-delay:0.40s}.rd6{transition-delay:0.48s}</p>
+<p class="p2"><br></p>
+<p class="p1">/* REVEAL SCALE — pour les cartes */</p>
+<p class="p1">.reveal-scale{opacity:0;transform:translateY(20px) scale(0.98);transition:opacity 0.6s var(--ease-expo),transform 0.6s var(--ease-expo)}</p>
+<p class="p1">.reveal-scale.visible{opacity:1;transform:none}</p>
+<p class="p2"><br></p>
+<p class="p1">/* ROADMAP */</p>
+<p class="p1">.roadmap{background:var(--gray-50);border-top:1px solid var(--gray-200)}</p>
+<p class="p1">.roadmap-header{margin-bottom:64px}</p>
+<p class="p1">.roadmap-steps{display:grid;grid-template-columns:repeat(6,1fr);position:relative;align-items:stretch}</p>
+<p class="p1">.roadmap-steps::before{content:'';position:absolute;top:28px;left:calc(100%/12);right:calc(100%/12);height:1px;background:var(--gray-200);z-index:0}</p>
+<p class="p1">.roadmap-step{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 12px;position:relative;z-index:1;cursor:default}</p>
+<p class="p1">.step-circle{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;margin-bottom:20px;border:1.5px solid;transition:transform 0.3s var(--ease-quart),box-shadow 0.3s,background 0.3s,color 0.3s;flex-shrink:0}</p>
+<p class="p1">.roadmap-step:hover .step-circle{transform:scale(1.12);box-shadow:0 8px 24px rgba(0,0,0,0.12)}</p>
+<p class="p1">.step-circle.neutral{background:var(--white);border-color:var(--gray-200);color:var(--gray-400)}</p>
+<p class="p1">.roadmap-step:hover .step-circle.neutral{background:var(--black);border-color:var(--black);color:var(--white)}</p>
+<p class="p1">.step-circle.dark{background:var(--black);border-color:var(--black);color:var(--white)}</p>
+<p class="p1">.roadmap-step:hover .step-circle.dark{background:var(--gray-800)}</p>
+<p class="p1">.step-label{font-size:12.5px;font-weight:600;color:var(--black);margin-bottom:6px;line-height:1.3}</p>
+<p class="p1">.step-desc{font-size:11.5px;color:var(--gray-400);line-height:1.5;flex:1}</p>
+<p class="p1">.step-tag-sm{display:inline-block;margin-top:12px;padding:2px 8px;border-radius:100px;font-size:10px;font-weight:600;background:var(--gray-100);color:var(--gray-600);transition:background 0.2s,color 0.2s;white-space:nowrap}</p>
+<p class="p1">.roadmap-step:hover .step-tag-sm{background:var(--black);color:var(--white)}</p>
+<p class="p2"><br></p>
+<p class="p1">/* OFFRES */</p>
+<p class="p1">.offres{background:var(--white)}</p>
+<p class="p1">.offres-top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:56px;flex-wrap:wrap;gap:20px}</p>
+<p class="p1">.offres-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}</p>
+<p class="p1">.offre{border-radius:22px;padding:40px 36px;position:relative;overflow:hidden;transition:transform 0.35s var(--ease-quart),box-shadow 0.35s}</p>
+<p class="p1">.offre:hover{transform:translateY(-6px)}</p>
+<p class="p1">.offre-light{background:var(--gray-50);border:1px solid var(--gray-200)}</p>
+<p class="p1">.offre-light:hover{box-shadow:0 24px 56px rgba(0,0,0,0.07);border-color:var(--gray-300);background:var(--white)}</p>
+<p class="p1">.offre-featured{background:var(--dark-card);border:1px solid var(--dark-card);color:var(--white)}</p>
+<p class="p1">.offre-featured:hover{box-shadow:0 24px 56px rgba(0,0,0,0.25)}</p>
+<p class="p1">.offre-line{position:absolute;top:0;left:0;right:0;height:2px;transform:scaleX(0);transform-origin:left;transition:transform 0.5s var(--ease-expo)}</p>
+<p class="p1">.offre-light .offre-line{background:var(--black)}</p>
+<p class="p1">.offre-featured .offre-line{background:var(--gray-400)}</p>
+<p class="p1">.offre:hover .offre-line{transform:scaleX(1)}</p>
+<p class="p1">.offre-badge{display:inline-block;padding:4px 11px;border-radius:100px;font-size:10.5px;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;margin-bottom:24px}</p>
+<p class="p1">.badge-gray{background:var(--gray-100);color:var(--gray-600)}</p>
+<p class="p1">.badge-ghost{background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.6)}</p>
+<p class="p1">.offre-name{font-size:1.85rem;font-weight:700;letter-spacing:-0.035em;margin-bottom:14px}</p>
+<p class="p1">.offre-pain{font-size:13.5px;font-weight:500;line-height:1.6;margin-bottom:10px;font-style:italic}</p>
+<p class="p1">.offre-light .offre-pain{color:var(--gray-600)}</p>
+<p class="p1">.offre-featured .offre-pain{color:rgba(255,255,255,0.5)}</p>
+<p class="p1">.offre-desc{font-size:13.5px;line-height:1.65;margin-bottom:26px}</p>
+<p class="p1">.offre-light .offre-desc{color:var(--gray-800)}</p>
+<p class="p1">.offre-featured .offre-desc{color:rgba(255,255,255,0.7)}</p>
+<p class="p1">.offre-list{list-style:none;display:flex;flex-direction:column;gap:9px;margin-bottom:28px}</p>
+<p class="p1">.offre-list li{font-size:13px;display:flex;align-items:flex-start;gap:10px;line-height:1.45}</p>
+<p class="p1">.check{width:16px;height:16px;min-width:16px;margin-top:1px;border-radius:50%}</p>
+<p class="p1">.check-l{background:#efefeb;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 16 16' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M4 8l2.8 2.8L12 5.5' stroke='%23080808' stroke-width='1.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-size:16px}</p>
+<p class="p1">.check-d{background:rgba(255,255,255,0.1);background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 16 16' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M4 8l2.8 2.8L12 5.5' stroke='%23ffffff' stroke-width='1.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-size:16px}</p>
+<p class="p1">.offre-divider{border:none;border-top:1px solid;margin-bottom:18px}</p>
+<p class="p1">.offre-light .offre-divider{border-color:var(--gray-200)}</p>
+<p class="p1">.offre-featured .offre-divider{border-color:rgba(255,255,255,0.1)}</p>
+<p class="p1">.offre-result-lbl{font-size:10.5px;font-weight:600;letter-spacing:0.09em;text-transform:uppercase;margin-bottom:5px}</p>
+<p class="p1">.offre-light .offre-result-lbl{color:var(--gray-400)}</p>
+<p class="p1">.offre-featured .offre-result-lbl{color:rgba(255,255,255,0.32)}</p>
+<p class="p1">.offre-result-txt{font-size:14px;font-weight:600;line-height:1.35;margin-bottom:22px}</p>
+<p class="p1">.price-big{font-size:2.5rem;font-weight:700;letter-spacing:-0.04em;line-height:1}</p>
+<p class="p1">.price-detail{font-size:12.5px;margin-top:5px;line-height:1.5}</p>
+<p class="p1">.offre-light .price-detail{color:var(--gray-400)}</p>
+<p class="p1">.offre-featured .price-detail{color:rgba(255,255,255,0.35)}</p>
+<p class="p1">.offre-btn{display:block;text-align:center;padding:12px 22px;border-radius:100px;font-size:14px;font-weight:600;text-decoration:none;margin-top:22px;border:1.5px solid;transition:opacity 0.2s,transform 0.18s,background 0.2s}</p>
+<p class="p1">.offre-btn:hover{transform:translateY(-1px)}</p>
+<p class="p1">.btn-inv{background:var(--white);color:var(--black);border-color:var(--white)}</p>
+<p class="p1">.btn-inv:hover{opacity:0.9}</p>
+<p class="p1">.btn-blk{background:var(--black);color:var(--white);border-color:var(--black)}</p>
+<p class="p1">.btn-blk:hover{opacity:0.85}</p>
+<p class="p1">.fondateur-pill{display:inline-block;padding:6px 14px;border-radius:100px;background:var(--gray-100);font-size:12px;color:var(--gray-600);font-weight:500}</p>
+<p class="p1">.offres-custom{margin-top:32px;text-align:center;font-size:14px;color:var(--gray-400)}</p>
+<p class="p1">.offres-custom strong{color:var(--gray-800);font-weight:600}</p>
+<p class="p2"><br></p>
+<p class="p1">/* CAS CONCRETS */</p>
+<p class="p1">.cas{background:var(--gray-50);border-top:1px solid var(--gray-200)}</p>
+<p class="p1">.cas-tabs{display:flex;border:1px solid var(--gray-200);border-radius:10px;overflow:hidden;margin-top:48px;margin-bottom:36px;width:fit-content}</p>
+<p class="p1">.cas-tab{padding:9px 22px;font-size:13.5px;font-weight:500;cursor:pointer;background:transparent;border:none;color:var(--gray-400);transition:background 0.2s,color 0.2s;border-right:1px solid var(--gray-200)}</p>
+<p class="p1">.cas-tab:last-child{border-right:none}</p>
+<p class="p1">.cas-tab.active{background:var(--black);color:var(--white)}</p>
+<p class="p1">.cas-panel{display:none}</p>
+<p class="p1">.cas-panel.active{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}</p>
+<p class="p1">.cas-card{background:var(--white);border:1px solid var(--gray-200);border-radius:16px;padding:28px;transition:transform 0.3s var(--ease-quart),box-shadow 0.25s,border-color 0.2s}</p>
+<p class="p1">.cas-card:hover{transform:translateY(-5px);box-shadow:0 16px 40px rgba(0,0,0,0.07);border-color:var(--gray-300)}</p>
+<p class="p1">.cas-lbl{font-size:10.5px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--gray-400);margin-bottom:10px}</p>
+<p class="p1">.cas-what{font-size:13.5px;font-weight:500;line-height:1.5;margin-bottom:18px;color:var(--black)}</p>
+<p class="p1">.cas-sep{width:20px;height:1px;background:var(--gray-200);margin-bottom:18px}</p>
+<p class="p1">.cas-result{font-size:13px;font-weight:600;color:#15803d;line-height:1.45;display:flex;gap:6px}</p>
+<p class="p1">.cas-result::before{content:'↗';color:#22c55e}</p>
+<p class="p2"><br></p>
+<p class="p1">/* HONNETETÉ */</p>
+<p class="p1">.honest{background:var(--white);border-top:1px solid var(--gray-200)}</p>
+<p class="p1">.honest-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;max-width:1100px;margin:0 auto}</p>
+<p class="p1">.honest-points{display:flex;flex-direction:column;gap:24px;margin-top:8px}</p>
+<p class="p1">.honest-pt{display:flex;gap:16px;align-items:flex-start;padding:20px;border:1px solid var(--gray-100);border-radius:16px;transition:border-color 0.25s,background 0.25s,transform 0.25s var(--ease-quart)}</p>
+<p class="p1">.honest-pt:hover{border-color:var(--gray-200);background:var(--gray-50);transform:translateX(4px)}</p>
+<p class="p1">.honest-num{width:28px;height:28px;min-width:28px;border-radius:50%;background:var(--gray-100);border:1px solid var(--gray-200);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--gray-600);margin-top:1px;transition:background 0.25s,color 0.25s}</p>
+<p class="p1">.honest-pt:hover .honest-num{background:var(--black);color:var(--white);border-color:var(--black)}</p>
+<p class="p1">.honest-pt-title{font-size:14px;font-weight:600;color:var(--black);margin-bottom:4px}</p>
+<p class="p1">.honest-pt-desc{font-size:13.5px;color:var(--gray-600);line-height:1.6}</p>
+<p class="p2"><br></p>
+<p class="p1">/* URGENCY */</p>
+<p class="p1">.urgency{background:var(--gray-50);padding:100px 48px;border-top:1px solid var(--gray-200)}</p>
+<p class="p1">.urgency-inner{max-width:580px;margin:0 auto;text-align:center}</p>
+<p class="p1">.urgency-pill{display:inline-flex;align-items:center;gap:8px;background:var(--gray-100);color:var(--gray-800);padding:7px 16px;border-radius:100px;font-size:12.5px;font-weight:600;margin-bottom:28px;border:1px solid var(--gray-200)}</p>
+<p class="p1">.urgency-dot{width:7px;height:7px;border-radius:50%;background:var(--gray-400);animation:pulse 2s ease-in-out infinite}</p>
+<p class="p1">.urgency-title{font-size:clamp(1.7rem,3.5vw,2.4rem);font-weight:700;letter-spacing:-0.03em;margin-bottom:16px;text-wrap:balance}</p>
+<p class="p1">.urgency-desc{font-size:15px;color:var(--gray-600);line-height:1.7;margin-bottom:40px}</p>
+<p class="p1">.places-row{display:flex;gap:10px;justify-content:center;margin-bottom:10px}</p>
+<p class="p1">.place-dot{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:700;border:2px solid;transition:transform 0.2s,background 0.2s,color 0.2s}</p>
+<p class="p1">.place-dot:hover{transform:scale(1.15)}</p>
+<p class="p1">.place-taken{background:var(--black);color:var(--white);border-color:var(--black)}</p>
+<p class="p1">.place-free{background:transparent;color:var(--gray-300);border-color:var(--gray-200)}</p>
+<p class="p1">.place-free:hover{background:var(--gray-100);color:var(--gray-600);border-color:var(--gray-300)}</p>
+<p class="p1">.places-note{font-size:12.5px;color:var(--gray-400);margin-bottom:36px}</p>
+<p class="p1">.btn-black{background:var(--black);color:var(--white);padding:14px 30px;border-radius:100px;font-size:14.5px;font-weight:600;text-decoration:none;transition:opacity 0.2s,transform 0.2s;display:inline-block}</p>
+<p class="p1">.btn-black:hover{opacity:0.85;transform:translateY(-2px)}</p>
+<p class="p2"><br></p>
+<p class="p1">/* CTA FINAL */</p>
+<p class="p1">.cta-section{background:#1c1c1a;padding:120px 48px;text-align:center}</p>
+<p class="p1">.cta-section .section-eyebrow{color:rgba(255,255,255,0.3);text-align:center}</p>
+<p class="p1">.cta-section .section-title{color:var(--white);margin:0 auto 18px;text-align:center}</p>
+<p class="p1">.cta-sub{font-size:15px;color:rgba(255,255,255,0.45);max-width:440px;margin:0 auto 44px;line-height:1.7}</p>
+<p class="p1">.cta-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}</p>
+<p class="p1">.btn-white{background:var(--white);color:var(--black);padding:14px 28px;border-radius:100px;font-size:14.5px;font-weight:600;text-decoration:none;transition:opacity 0.2s,transform 0.2s}</p>
+<p class="p1">.btn-white:hover{opacity:0.9;transform:translateY(-2px)}</p>
+<p class="p1">.btn-ghost-white{background:transparent;color:rgba(255,255,255,0.75);padding:14px 28px;border-radius:100px;border:1px solid rgba(255,255,255,0.18);font-size:14.5px;font-weight:500;text-decoration:none;transition:border-color 0.2s,color 0.2s,transform 0.2s}</p>
+<p class="p1">.btn-ghost-white:hover{border-color:rgba(255,255,255,0.5);color:var(--white);transform:translateY(-2px)}</p>
+<p class="p1">.cta-reassure{margin-top:20px;font-size:12.5px;color:rgba(255,255,255,0.22);letter-spacing:0.01em}</p>
+<p class="p2"><br></p>
+<p class="p1">/* FOOTER */</p>
+<p class="p1">footer{background:#111110;padding:32px 48px;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:rgba(255,255,255,0.25)}</p>
+<p class="p1">footer a{color:rgba(255,255,255,0.25);text-decoration:none;transition:color 0.2s}</p>
+<p class="p1">footer a:hover{color:var(--white)}</p>
+<p class="p1">/* KEYFRAMES */</p>
+<p class="p1">@keyframes fadeUp{to{opacity:1;transform:translateY(0)}}</p>
+<p class="p1">@keyframes scrollPulse{0%,100%{opacity:0.3;transform:scaleY(0.7);transform-origin:top}50%{opacity:1;transform:scaleY(1)}}</p>
+<p class="p1">@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.4;transform:scale(0.8)}}</p>
+<p class="p1">@keyframes marqueeScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}</p>
+<p class="p1">@keyframes floatShape{0%,100%{transform:translate(0,0)}33%{transform:translate(20px,-30px)}66%{transform:translate(-15px,20px)}}</p>
+<p class="p2"><br></p>
+<p class="p1">@media(prefers-reduced-motion:reduce){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.hero-title .line-inner{transform:none!important;transition:none!important}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.reveal,.reveal-scale{opacity:1!important;transform:none!important;transition:none!important}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.hero-sub,.hero-actions,.hero-scroll{opacity:1!important;transform:none!important;animation:none!important}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.scroll-line,.urgency-dot,.marquee-track,.hero-bg-shape,.hero-bg-shape2{animation:none!important}</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">@media(max-width:900px){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.roadmap-steps{grid-template-columns:repeat(3,1fr);gap:24px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.roadmap-steps::before{display:none}</p>
+<p class="p1">}</p>
+<p class="p1">@media(max-width:768px){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>nav{padding:14px 20px} nav.scrolled{padding:12px 20px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.nav-links{display:none}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>section{padding:80px 20px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.honest{padding:80px 20px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.urgency{padding:80px 20px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.cta-section{padding:80px 20px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.offres-grid,.honest-grid{grid-template-columns:1fr}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.roadmap-steps{grid-template-columns:repeat(2,1fr)}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.cas-panel.active{grid-template-columns:1fr}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.offres-top{flex-direction:column;align-items:flex-start}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>footer{flex-direction:column;gap:8px;text-align:center}</p>
+<p class="p1">}</p>
+<p class="p1">&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;nav id="navbar"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;a href="#" class="nav-logo"&gt;STRUG&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;ul class="nav-links"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;li&gt;&lt;a href="#roadmap"&gt;Comment ça marche&lt;/a&gt;&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;li&gt;&lt;a href="#offres"&gt;Offres&lt;/a&gt;&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;li&gt;&lt;a href="#cas"&gt;Exemples&lt;/a&gt;&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;a href="#contact" class="nav-cta"&gt;Audit gratuit →&lt;/a&gt;</p>
+<p class="p1">&lt;/nav&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;section class="hero" id="hero"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="hero-bg-shape"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="hero-bg-shape2"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;h1 class="hero-title" id="heroTitle"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;span class="line"&gt;&lt;span class="line-inner" id="l1"&gt;On automatise ce que&lt;/span&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;span class="line"&gt;&lt;span class="line-inner" id="l2"&gt;vos équipes n'ont jamais&lt;/span&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;span class="line"&gt;&lt;span class="line-inner" id="l3"&gt;le temps de faire.&lt;/span&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;p class="hero-sub"&gt;Vos relances partent. Vos deals avancent. Vous ne touchez plus à rien.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="hero-actions"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;a href="#contact" class="btn-primary"&gt;Audit gratuit →&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;a href="#offres" class="btn-secondary"&gt;Voir les offres&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="hero-scroll"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;span&gt;SCROLL&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="scroll-line"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="marquee-wrap"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="marquee-track"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;span class="marquee-item"&gt;Factures impayées depuis 3 semaines&lt;span class="marquee-dot"&gt;&lt;/span&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;span class="marquee-item"&gt;Devis envoyé, jamais relancé&lt;span class="marquee-dot"&gt;&lt;/span&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;span class="marquee-item"&gt;2h de mails chaque matin&lt;span class="marquee-dot"&gt;&lt;/span&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;span class="marquee-item"&gt;Des leads qui refroidissent dans le CRM&lt;span class="marquee-dot"&gt;&lt;/span&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;span class="marquee-item"&gt;Relancer un client qui tarde à payer&lt;span class="marquee-dot"&gt;&lt;/span&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;span class="marquee-item"&gt;Un rendez-vous sans suivi le lendemain&lt;span class="marquee-dot"&gt;&lt;/span&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;span class="marquee-item"&gt;Générer un devis à la main pour chaque prospect&lt;span class="marquee-dot"&gt;&lt;/span&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;span class="marquee-item"&gt;Ne pas savoir ce qui a été traité en fin de journée&lt;span class="marquee-dot"&gt;&lt;/span&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;span class="marquee-item"&gt;Factures impayées depuis 3 semaines&lt;span class="marquee-dot"&gt;&lt;/span&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;span class="marquee-item"&gt;Devis envoyé, jamais relancé&lt;span class="marquee-dot"&gt;&lt;/span&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;span class="marquee-item"&gt;2h de mails chaque matin&lt;span class="marquee-dot"&gt;&lt;/span&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;span class="marquee-item"&gt;Des leads qui refroidissent dans le CRM&lt;span class="marquee-dot"&gt;&lt;/span&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;span class="marquee-item"&gt;Relancer un client qui tarde à payer&lt;span class="marquee-dot"&gt;&lt;/span&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;span class="marquee-item"&gt;Un rendez-vous sans suivi le lendemain&lt;span class="marquee-dot"&gt;&lt;/span&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;span class="marquee-item"&gt;Générer un devis à la main pour chaque prospect&lt;span class="marquee-dot"&gt;&lt;/span&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;span class="marquee-item"&gt;Ne pas savoir ce qui a été traité en fin de journée&lt;span class="marquee-dot"&gt;&lt;/span&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;section class="roadmap" id="roadmap"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="container"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="roadmap-header reveal"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p class="section-eyebrow"&gt;Comment ça marche&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;h2 class="section-title"&gt;De la première conversation au système qui tourne seul.&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p class="section-sub"&gt;Six étapes claires. Chaque étape a un livrable précis. Vous savez toujours où vous en êtes.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="roadmap-steps"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="roadmap-step reveal rd1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="step-circle neutral"&gt;01&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p class="step-label"&gt;Pré-audit&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p class="step-desc"&gt;20 min en visio pour comprendre votre activité et identifier le levier le plus rentable&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="step-tag-sm"&gt;Visio&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="roadmap-step reveal rd2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="step-circle neutral"&gt;02&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p class="step-label"&gt;Cadrage&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p class="step-desc"&gt;Vous remplissez un formulaire court sur vos outils, vos process et vos douleurs réelles&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="step-tag-sm"&gt;Formulaire&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="roadmap-step reveal rd3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="step-circle neutral"&gt;03&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p class="step-label"&gt;Diagnostic&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p class="step-desc"&gt;Un rapport personnalisé avec l'offre recommandée et ce qu'on peut automatiser chez vous&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="step-tag-sm"&gt;Rapport&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="roadmap-step reveal rd4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="step-circle dark"&gt;04&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p class="step-label"&gt;Validation&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p class="step-desc"&gt;On présente le diagnostic ensemble. Vous choisissez. Vous signez seulement si ça vous convient&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="step-tag-sm"&gt;Appel&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="roadmap-step reveal rd5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="step-circle dark"&gt;05&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p class="step-label"&gt;Déploiement&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p class="step-desc"&gt;On connecte vos outils, on configure le système, on teste. Livraison rapide, clé en main&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="step-tag-sm"&gt;Livraison&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="roadmap-step reveal rd6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="step-circle dark"&gt;06&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p class="step-label"&gt;Suivi mensuel&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p class="step-desc"&gt;Le système tourne seul. On fait un point chaque mois pour ajuster et optimiser&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="step-tag-sm"&gt;Mensuel&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;section class="offres" id="offres"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="container"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="offres-top"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="reveal"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p class="section-eyebrow"&gt;Nos offres&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h2 class="section-title"&gt;Trois systèmes.&lt;br&gt;Un seul résultat : moins de temps perdu.&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="reveal rd1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="fondateur-pill"&gt;Tarif fondateur · 5 places&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="offres-grid"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="offre offre-featured reveal-scale rd1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="offre-line"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="offre-badge badge-ghost"&gt;Meilleur retour&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h3 class="offre-name"&gt;Cash Recovery&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p class="offre-pain"&gt;Vous avez des factures impayées qui traînent depuis des semaines. Vous n'avez pas le temps de relancer. Alors vous attendez.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p class="offre-desc"&gt;On automatise vos relances. Le système détecte l'impayé, envoie le bon message au bon moment, s'arrête dès que le paiement arrive.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;ul class="offre-list"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;li&gt;&lt;span class="check check-d"&gt;&lt;/span&gt;Relances graduées adaptées à votre cycle&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;li&gt;&lt;span class="check check-d"&gt;&lt;/span&gt;Ton qui s'adapte : courtois puis ferme&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;li&gt;&lt;span class="check check-d"&gt;&lt;/span&gt;Arrêt automatique dès paiement reçu&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;li&gt;&lt;span class="check check-d"&gt;&lt;/span&gt;Tableau de bord des encaissements&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;hr class="offre-divider"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p class="offre-result-lbl"&gt;Ce que ça change&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p class="offre-result-txt"&gt;Moins d'impayés, zéro temps passé à relancer, trésorerie plus prévisible.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="price-big"&gt;950 €&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p class="price-detail"&gt;setup + 250 €/mois · engagement 3 mois · audit inclus&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;a href="#contact" class="offre-btn btn-inv"&gt;Démarrer →&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="offre offre-light reveal-scale rd2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="offre-line"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="offre-badge badge-gray"&gt;Croissance&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h3 class="offre-name"&gt;Pipeline&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p class="offre-pain"&gt;Ce devis que vous avez envoyé il y a 10 jours. Ce lead dans le CRM depuis 2 mois. Personne n'a relancé. Le deal est probablement perdu.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p class="offre-desc"&gt;On automatise vos relances commerciales. Devis sans réponse, leads froids, suivi post-RDV : tout part au bon moment, sans que vous y pensiez.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;ul class="offre-list"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;li&gt;&lt;span class="check check-l"&gt;&lt;/span&gt;Relance des devis restés sans réponse&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;li&gt;&lt;span class="check check-l"&gt;&lt;/span&gt;Réveil des leads froids dans votre CRM&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;li&gt;&lt;span class="check check-l"&gt;&lt;/span&gt;Messages personnalisés selon le contexte&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;li&gt;&lt;span class="check check-l"&gt;&lt;/span&gt;Suivi automatique après chaque RDV&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;hr class="offre-divider"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p class="offre-result-lbl"&gt;Ce que ça change&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p class="offre-result-txt"&gt;Des deals récupérés chaque mois, sans effort commercial supplémentaire.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="price-big"&gt;650 €&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p class="price-detail"&gt;setup + 190 €/mois · engagement 3 mois · audit inclus&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;a href="#contact" class="offre-btn btn-blk"&gt;Démarrer →&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="offre offre-light reveal-scale rd3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="offre-line"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="offre-badge badge-gray"&gt;Temps libéré&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h3 class="offre-name"&gt;Autopilot&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p class="offre-pain"&gt;Chaque matin, 1h30 à trier des emails avant de commencer à travailler. Des devis qui attendent 3 jours. Une équipe qui gère de l'administratif au lieu de vendre.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p class="offre-desc"&gt;On automatise le tri, la génération de documents et les récaps quotidiens. Vos équipes arrivent le matin avec une boîte propre et un devis prêt à envoyer.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;ul class="offre-list"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;li&gt;&lt;span class="check check-l"&gt;&lt;/span&gt;Tri et routage des emails entrants&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;li&gt;&lt;span class="check check-l"&gt;&lt;/span&gt;Génération de devis en quelques secondes&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;li&gt;&lt;span class="check check-l"&gt;&lt;/span&gt;Brouillons de réponse prêts à valider&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;li&gt;&lt;span class="check check-l"&gt;&lt;/span&gt;Récap automatique en fin de journée&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;hr class="offre-divider"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p class="offre-result-lbl"&gt;Ce que ça change&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p class="offre-result-txt"&gt;Plusieurs heures récupérées chaque semaine. Dès la première semaine.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="price-big"&gt;650 €&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p class="price-detail"&gt;setup + 190 €/mois · engagement 3 mois · audit inclus&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;a href="#contact" class="offre-btn btn-blk"&gt;Démarrer →&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="offres-custom reveal"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p&gt;Vous avez une contrainte spécifique ? &lt;strong&gt;On construit autour.&lt;/strong&gt; Le pré-audit est fait pour ça.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;section class="cas" id="cas"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="container"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="reveal"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p class="section-eyebrow"&gt;Concrètement&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;h2 class="section-title"&gt;Ce que le système fait à votre place.&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="cas-tabs reveal"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="cas-tab active" onclick="switchTab(0)"&gt;Cash Recovery&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="cas-tab" onclick="switchTab(1)"&gt;Pipeline&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="cas-tab" onclick="switchTab(2)"&gt;Autopilot&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="cas-panel active" id="p0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="cas-card"&gt;&lt;p class="cas-lbl"&gt;Situation&lt;/p&gt;&lt;p class="cas-what"&gt;Une facture impayée depuis plus d'une semaine. Le dirigeant n'a pas eu le temps de relancer.&lt;/p&gt;&lt;div class="cas-sep"&gt;&lt;/div&gt;&lt;p class="cas-result"&gt;Le système détecte l'impayé et envoie une relance automatique au bon moment&lt;/p&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="cas-card"&gt;&lt;p class="cas-lbl"&gt;Situation&lt;/p&gt;&lt;p class="cas-what"&gt;Le client ne répond toujours pas après la première relance. Le ton doit changer.&lt;/p&gt;&lt;div class="cas-sep"&gt;&lt;/div&gt;&lt;p class="cas-result"&gt;La séquence s'adapte : ton plus ferme, rappel des conditions, aucune intervention manuelle&lt;/p&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="cas-card"&gt;&lt;p class="cas-lbl"&gt;Situation&lt;/p&gt;&lt;p class="cas-what"&gt;Le client règle sa facture alors qu'une relance est encore programmée.&lt;/p&gt;&lt;div class="cas-sep"&gt;&lt;/div&gt;&lt;p class="cas-result"&gt;Paiement détecté automatiquement, séquence arrêtée, zéro message embarrassant&lt;/p&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="cas-panel" id="p1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="cas-card"&gt;&lt;p class="cas-lbl"&gt;Situation&lt;/p&gt;&lt;p class="cas-what"&gt;Un devis envoyé il y a plus d'une semaine. Aucune réponse, aucun suivi prévu.&lt;/p&gt;&lt;div class="cas-sep"&gt;&lt;/div&gt;&lt;p class="cas-result"&gt;Relance contextualisée envoyée automatiquement, aucun prospect oublié&lt;/p&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="cas-card"&gt;&lt;p class="cas-lbl"&gt;Situation&lt;/p&gt;&lt;p class="cas-what"&gt;Des leads dans le CRM sans activité depuis plusieurs semaines.&lt;/p&gt;&lt;div class="cas-sep"&gt;&lt;/div&gt;&lt;p class="cas-result"&gt;Message de réactivation personnalisé, certains deals se relancent d'eux-mêmes&lt;/p&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="cas-card"&gt;&lt;p class="cas-lbl"&gt;Situation&lt;/p&gt;&lt;p class="cas-what"&gt;Un rendez-vous commercial terminé. Aucun email de suivi envoyé dans les 48h.&lt;/p&gt;&lt;div class="cas-sep"&gt;&lt;/div&gt;&lt;p class="cas-result"&gt;Email de suivi envoyé automatiquement le lendemain, pendant que vous travaillez&lt;/p&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="cas-panel" id="p2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="cas-card"&gt;&lt;p class="cas-lbl"&gt;Situation&lt;/p&gt;&lt;p class="cas-what"&gt;La boîte mail déborde le matin. 1h30 passée à trier avant de commencer à travailler.&lt;/p&gt;&lt;div class="cas-sep"&gt;&lt;/div&gt;&lt;p class="cas-result"&gt;Tri, catégorisation, alertes priorités : la boîte est prête quand vous arrivez&lt;/p&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="cas-card"&gt;&lt;p class="cas-lbl"&gt;Situation&lt;/p&gt;&lt;p class="cas-what"&gt;Un prospect demande un devis. D'habitude 2 à 3 jours avant d'envoyer quelque chose.&lt;/p&gt;&lt;div class="cas-sep"&gt;&lt;/div&gt;&lt;p class="cas-result"&gt;Devis structuré généré en quelques secondes, prêt à relire et envoyer&lt;/p&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="cas-card"&gt;&lt;p class="cas-lbl"&gt;Situation&lt;/p&gt;&lt;p class="cas-what"&gt;Fin de journée : impossible de savoir ce qui a été traité ou ce qui est en attente.&lt;/p&gt;&lt;div class="cas-sep"&gt;&lt;/div&gt;&lt;p class="cas-result"&gt;Récap automatique quotidien, vue complète sur ce qui s'est passé&lt;/p&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;section class="honest" id="honest"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="honest-grid"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="reveal"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p class="section-eyebrow"&gt;Ce qu'on ne promet pas&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;h2 class="section-title"&gt;On ne vend pas de la magie. On vend du temps récupéré.&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="honest-points reveal rd1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="honest-pt"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="honest-num"&gt;01&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p class="honest-pt-title"&gt;Les résultats dépendent de votre stack&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p class="honest-pt-desc"&gt;Nos systèmes s'intègrent à vos outils existants. Le pré-audit est là pour vérifier que c'est techniquement faisable chez vous avant de signer quoi que ce soit.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="honest-pt"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="honest-num"&gt;02&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p class="honest-pt-title"&gt;Pas de chiffres inventés&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p class="honest-pt-desc"&gt;On ne publie pas de ROI garanti ni de statistiques non sourcées. Ce qu'on promet : les tâches répétitives que vous faites à la main aujourd'hui ne seront plus à faire.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="honest-pt"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="honest-num"&gt;03&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p class="honest-pt-title"&gt;On travaille avec les bons clients&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p class="honest-pt-desc"&gt;Si à l'issue du pré-audit on pense que ça ne vous apportera pas de valeur réelle, on vous le dit. On préfère ça à un client insatisfait.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;section class="urgency"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="urgency-inner reveal"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="urgency-pill"&gt;&lt;span class="urgency-dot"&gt;&lt;/span&gt;Offre limitée · 5 places fondateur&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;h2 class="urgency-title"&gt;Les 5 premiers clients bénéficient du tarif fondateur.&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;p class="urgency-desc"&gt;Prix inférieurs aux tarifs définitifs. En échange : votre retour honnête et un témoignage si vous êtes satisfait. Aucune obligation au-delà.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="places-row"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="place-dot place-free"&gt;1&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="place-dot place-free"&gt;2&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="place-dot place-free"&gt;3&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="place-dot place-free"&gt;4&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="place-dot place-free"&gt;5&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;p class="places-note"&gt;5 places disponibles&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;a href="#contact" class="btn-black"&gt;Réserver ma place →&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;section class="cta-section" id="contact"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="container"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;p class="section-eyebrow"&gt;On commence par un appel&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;h2 class="section-title reveal"&gt;20 minutes pour savoir si on peut vous aider.&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;p class="cta-sub reveal rd1"&gt;Pas de pitch. On écoute votre situation, on vérifie que c'est faisable chez vous, et on vous dit honnêtement si ça vaut le coup.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="cta-btns reveal rd2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;a href="mailto:contact@strug.ai" class="btn-white"&gt;Réserver un audit gratuit →&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;a href="#offres" class="btn-ghost-white"&gt;Voir les offres&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;p class="cta-reassure reveal rd3"&gt;Réponse sous 24h · Aucun engagement · Appel de 20 minutes&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;footer&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;span&gt;© 2026 STRUG&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;a href="mailto:contact@strug.ai"&gt;contact@strug.ai&lt;/a&gt;</p>
+<p class="p1">&lt;/footer&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;script&gt;</p>
+<p class="p1">const navbar = document.getElementById('navbar');</p>
+<p class="p1">window.addEventListener('scroll', () =&gt; { navbar.classList.toggle('scrolled', window.scrollY &gt; 40); }, { passive: true });</p>
+<p class="p2"><br></p>
+<p class="p1">const lines = [document.getElementById('l1'), document.getElementById('l2'), document.getElementById('l3')];</p>
+<p class="p1">window.addEventListener('load', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>setTimeout(() =&gt; { lines.forEach((l, i) =&gt; setTimeout(() =&gt; l.classList.add('visible'), 250 + i * 130)); }, 300);</p>
+<p class="p1">});</p>
+<p class="p2"><br></p>
+<p class="p1">const obs = new IntersectionObserver(entries =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>entries.forEach(e =&gt; { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });</p>
+<p class="p1">}, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });</p>
+<p class="p1">document.querySelectorAll('.reveal, .reveal-scale').forEach(el =&gt; obs.observe(el));</p>
+<p class="p2"><br></p>
+<p class="p1">function switchTab(i) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.querySelectorAll('.cas-tab').forEach((t, j) =&gt; t.classList.toggle('active', j === i));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.querySelectorAll('.cas-panel').forEach((p, j) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>p.classList.toggle('active', j === i);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (j === i) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>p.querySelectorAll('.cas-card').forEach((c, k) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>c.style.opacity = '0'; c.style.transform = 'translateY(16px)';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>setTimeout(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>c.style.transition = `opacity 0.4s ease ${k*0.09}s, transform 0.4s ease ${k*0.09}s`;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>c.style.opacity = '1'; c.style.transform = 'none';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}, 20);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">document.querySelectorAll('a[href^="#"]').forEach(a =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>a.addEventListener('click', e =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const target = document.querySelector(a.getAttribute('href'));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p1">});</p>
+<p class="p1">&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
